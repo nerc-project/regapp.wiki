@@ -12,7 +12,7 @@
    * Install keycloak and kubeseal operators using kubectl
    * Install keycloak and kubeseal instances using kubectl
    * Apply manual config to keycloak
-   * Install regap using skaffold
+   * Install regapp using skaffold
    * Apply manual config to regapp
 
 ---
