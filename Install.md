@@ -46,7 +46,7 @@
 
 ### Install the Kubseal controller
 
-* kc apply -k sealed-secrets
+* kc apply -k sealed-secrets/base
 * Wait for stabilization
 ---
 
