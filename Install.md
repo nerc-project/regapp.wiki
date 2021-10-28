@@ -9,8 +9,8 @@
    The general steps are
 
    * Create a clean minikube environment
-   * Install keycloak and kubeseal operators using kubectl
-   * Install keycloak and kubeseal instances using kubectl
+   * Install keycloak and external-secrets operators using kubectl
+   * Install keycloak the keycloak instance
    * Apply manual config to keycloak
    * Install regapp using skaffold
    * Apply manual config to regapp
