@@ -23,7 +23,7 @@
   * minikube stop
   * minikube delete
 * Restart minikube with olm, ingress and dashboard addons
-  * minikube start --addons olm --addons dashboard --addons ingress
+  * minikube start --addons olm --addons dashboard --addons ingress --driver=kvm2
 * Configure devemopment machine hostname resolution
   * Your local host and your minikube cluster VM need to be able to resolve keycloak.mss.mghpcc.org and regapp.mss.mghcc.org.
   * Get your cluster IP - minikube ip
