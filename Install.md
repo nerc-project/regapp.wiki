@@ -59,6 +59,11 @@
 ### Manual Keycloak Config
 * Find keycloak login credentials by visiting the dashboard and looking for the credential-mss-keycloak secret in the keycloak namespace
 * Visit https://keycloak.mss.mghpcc.org and login using credentials from secret
+* Add Client Secret
+  * Retrieve client secret from regapp secret or vault
+  * Select "Identity Providers" from the left-hand navigation menu
+  * Click on the "cilogon" provider
+  * enter the client secret
 * Add service account roles for regapp client
   * Visit the regapp client in the UI
   * Select the "Service Account Roles" tab
