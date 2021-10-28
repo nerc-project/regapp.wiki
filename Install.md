@@ -10,7 +10,7 @@
 
    * Create a clean minikube environment
    * Install keycloak and external-secrets operators using kubectl
-   * Install keycloak the keycloak instance
+   * Install the keycloak instance
    * Apply manual config to keycloak
    * Install regapp using skaffold
    * Apply manual config to regapp
