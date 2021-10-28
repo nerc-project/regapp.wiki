@@ -38,20 +38,26 @@
 * Spin the dashboard back up
   * minikube dashboard
 ---
-### Install the Keycloak and Kubeseal Operators
 
-* kc apply -k operators/overlays/dev
+### Clone repos ###
+* Clone nerc-project/nerc-k8s-operators
+* Clone nerc-project/regapp
+
+### Install the External Secrets operator
+
+* kc apply -k nerc-k8s-operators/k8s/overlays/local/external-secrets
+* Wait for stabilization
+
+---
+
+### Install the Keycloak Operator
+
+* kc apply -k regapp/kubernetes/operators/overlays/dev
 * Wait for operator workloads to stabilize
 ---
 
-### Install the Kubseal controller
-
-* kc apply -k sealed-secrets/base
-* Wait for stabilization
----
-
 ### Install Keycloak
-* kc apply -k keycloak/overlays/dev
+* kc apply -k regapp/kubernetes/keycloak/overlays/dev
 * wait for stabilization
   * Checking the keycloak log to make sure that it has finished its initialization is a good thing to do as it can take a few minutes to complete.
   * kc logs -f -n keycloak keycloak-0
@@ -92,7 +98,7 @@
 ### Install Regapp
 
 * Install regapp namespace (tldr; kept out of base kustonization because of default delete behavior in skaffold)
-    * kc apply -f regapp/overlays/prod/namespace.yml
+    * kc apply -f regapp/kubernetes/regapp/overlays/prod/namespace.yml
 * Move to the regapp directory and execute "skaffold dev"
 ---
 ### Manual Regapp config
