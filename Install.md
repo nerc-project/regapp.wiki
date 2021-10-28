@@ -100,19 +100,6 @@
 * Install regapp namespace (tldr; kept out of base kustonization because of default delete behavior in skaffold)
     * kc apply -f regapp/kubernetes/regapp/overlays/prod/namespace.yml
 * Move to the regapp directory and execute "skaffold dev"
----
-### Manual Regapp config
-
-* Apply migrations
-    * kc exec -it -n regapp <podname> -- bash
-    * python manage.py migrate
-* Add correct client key to keycloak
-    * Client key cannot be protected in keycloak operator manifest so a dummy is put there
-    * Find client key from oauth2-secret-cilogon secret in the regapp namespace using the dashboard
-    * Visit https://keycloak.mss.mghpcc.org
-    * Select "Identity Providers" in the left-hand navigation panel
-    * Click the cilogon provider
-    * Enter the client secret found from the dashboard into the "Client Secret" field and save
    
 ---   
 ## PRODUCTION
