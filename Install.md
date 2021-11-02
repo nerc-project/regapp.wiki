@@ -99,6 +99,8 @@
 
 * Install regapp namespace (tldr; kept out of base kustonization because of default delete behavior in skaffold)
     * kc apply -f regapp/kubernetes/regapp/overlays/prod/namespace.yml
+* Set docker redirection for minikube correctly
+    * eval $(minikube docker-env)
 * Move to the regapp directory and execute "skaffold dev"
    
 ---   
