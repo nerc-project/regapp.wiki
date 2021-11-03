@@ -50,13 +50,6 @@
 * kc apply -k nerc-k8s-operators/k8s/overlays/local/external-secrets
 * Wait for stabilization
 
----
-
-### Install the Keycloak Operator
-
-* kc apply -k regapp/kubernetes/operators/overlays/dev
-* Wait for operator workloads to stabilize
----
 
 ### Install Keycloak
 * kc apply -k regapp/kubernetes/keycloak/overlays/dev
