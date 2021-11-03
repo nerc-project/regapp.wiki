@@ -42,10 +42,9 @@
 ### Clone repos ###
 * Clone nerc-project/nerc-k8s-operators
 * Clone nerc-project/regapp
+---
 
 ### Install the External Secrets operator
-
-
 * Fetch the service account token for external-secrets SA and edit nerc-shift-secrets.yml file in dev overlay
 * kc apply -k nerc-k8s-operators/k8s/overlays/local/external-secrets
 * Wait for stabilization
@@ -54,6 +53,7 @@
 ### Install the crunchy operator
 * kc apply -k nerc-k8s-operators/k8s/base/postgres
 * wait for stabilization
+---
 
 ### Install Keycloak
 * kc apply -k regapp/kubernetes/keycloak/overlays/dev
@@ -61,6 +61,7 @@
   * Checking the keycloak log to make sure that it has finished its initialization is a good thing to do as it can take a few minutes to complete.
   * kc logs -f -n keycloak keycloak-0
 ---
+
 ### Manual Keycloak Config
 * Find keycloak login credentials by visiting the dashboard and looking for the credential-mss-keycloak secret in the keycloak namespace
 * Visit https://keycloak.mss.mghpcc.org and login using credentials from secret
