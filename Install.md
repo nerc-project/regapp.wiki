@@ -95,6 +95,13 @@
       * Alias: cilogon_auth_config
       * Default Identity Provider: cilogon
 ---
+### Install Regapp-db
+
+* Note that DB needs to be stable before starting regapp container. If container runs before database is stable, migration attempt fails and does Bad Things. 
+* Install crunchdata postgres cluster
+    * kc apply -k regapp/kubernetes/regapp-db/base
+    * Wait for stabilization!!
+---
 ### Install Regapp
 
 * Install regapp namespace (tldr; kept out of base kustonization because of default delete behavior in skaffold)
