@@ -112,5 +112,25 @@
    
 ---   
 ## PRODUCTION
+
+### Prerequisites
+* Keycloak has been installed and the NERC realm has been setup using the NERC keycloak realm custom resource manifest
+* Keycloak manual changes have been applied per description above
+* External secrets operator installed and working properly with vault
+* Crunchydata operator installed
+
+### Install Regapp-db
+
+* Install crunchdata postgres cluster
+    * oc apply -k regapp/kubernetes/regapp-db/base
+    * Wait for stabilization (see note above)!!
+---
+### Install Regapp
+
+* Install regapp namespace (tldr; kept out of base kustonization because of default delete behavior in skaffold)
+    * oc apply -f regapp/kubernetes/regapp/overlays/prod/namespace.yml
+
+
+
 * Added catalog source for regapp -> operatorhub
    
