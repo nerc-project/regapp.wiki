@@ -9,11 +9,11 @@
    The general steps are
 
    * Create a clean minikube environment
-   * Install keycloak and external-secrets operators using kubectl
-   * Install the keycloak instance
-   * Apply manual config to keycloak
-   * Install regapp using skaffold
-   * Apply manual config to regapp
+   * Install keycloak and crunchydata operators (kubectl)
+   * Install the keycloak instance (kubectl)
+   * Apply manual config to keycloak (keycloak admin web ui)
+   * Install regapp database cluster(kubectl)
+   * Install and run regapp (skaffold)
 
 ---
 
