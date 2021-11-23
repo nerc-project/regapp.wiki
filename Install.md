@@ -115,7 +115,7 @@
     * kc apply -f regapp/kubernetes/regapp/overlays/prod/namespace.yml
 * Set docker redirection for minikube correctly
     * eval $(minikube docker-env)
-* Move to the regapp directory and execute "skaffold dev"
+* Move to the regapp/kubernetes/regapp directory and execute "skaffold dev"
    
 ---   
 ## PRODUCTION
