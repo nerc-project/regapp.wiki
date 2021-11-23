@@ -12,7 +12,6 @@
    * Install keycloak and crunchydata operators (kubectl)
    * Install the keycloak instance (kubectl)
    * Apply manual config to keycloak (keycloak admin web ui)
-   * Install regapp database cluster(kubectl)
    * Install and run regapp (skaffold)
 
 ---
