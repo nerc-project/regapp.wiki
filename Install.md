@@ -128,18 +128,10 @@
 * Crunchydata operator installed
 ---
 
-### Install Regapp-db
-
-* Install crunchdata postgres cluster
-    * oc apply -k regapp/kubernetes/regapp-db/base
-    * Wait for stabilization (see note above)!!
----
 ### Install Regapp
 
 * Install regapp 
     * oc apply -k regapp/kubernetes/regapp/overlays/prod
-
-
 
 * Added catalog source for regapp -> operatorhub
    
