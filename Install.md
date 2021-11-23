@@ -43,7 +43,7 @@
 * Clone nerc-project/regapp
 ---
 
-### Configure local vault ###
+### Configure and run local vault ###
  * Install software
    * Install hashicorp vault via platform package manager
    * Install "safe" program from https://github.com/starkandwayne/safe
