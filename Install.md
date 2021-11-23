@@ -44,6 +44,22 @@
 * Clone nerc-project/regapp
 ---
 
+### Start a local vault ###
+ * Install software
+   * Install hashicorp vault via platform package manager
+   * Install "safe" program from https://github.com/starkandwayne/safe
+     * Note: Single go binary, available in release at github
+ * Start vault in dev mode
+   * vault server -dev -dev-listen-address=0.0.0.0:8200
+ * Load vault data
+   * Obtain gpg encrypted "safe export"
+   * Load encrypted data
+     * Authenticate safe to vault:
+       * "safe auth token"
+       * copy and paste the root token from startup
+     * gpg -d *encrypted_file* | safe import -
+---
+
 ### Install the External Secrets operator
 * Fetch the service account token for external-secrets SA and edit nerc-shift-secrets.yml file in dev overlay
 * kc apply -k nerc-k8s-operators/k8s/overlays/local/external-secrets
