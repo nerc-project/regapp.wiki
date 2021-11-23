@@ -44,7 +44,7 @@
 * Clone nerc-project/regapp
 ---
 
-### Start a local vault ###
+### Configure local vault ###
  * Install software
    * Install hashicorp vault via platform package manager
    * Install "safe" program from https://github.com/starkandwayne/safe
@@ -61,7 +61,10 @@
 ---
 
 ### Install the External Secrets operator
-* Fetch the service account token for external-secrets SA and edit nerc-shift-secrets.yml file in dev overlay
+* Fetch the root token from the local Vault and edit nerc-shift-secrets.yml in the local overlay
+  * Option to use remote Vault:
+    * Edit kustomization file to use credentials patch instead of the default one in the local overlay
+    * Fetch the service account token for external-secrets SA and edit nerc-shift-secrets.yml file in dev overlay
 * kc apply -k nerc-k8s-operators/k8s/overlays/local/external-secrets
 * Wait for stabilization
 ---
