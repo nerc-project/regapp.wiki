@@ -30,7 +30,7 @@
     * Get your cluster IP - minikube ip
     * Edit your /etc/hosts file and add entries for keycloak and regapp pointing to the cluster IP
   * Linux - Run setip.sh command (requires sudo to bounce dnsmasq instances)
-    * Note dnsmasq bounce does not seem to matter anymore - you can just set /etc/hosts in minikube VM and it gets picked up
+    * *Note dnsmasq bounce does not seem to matter anymore - you can just set /etc/hosts in minikube VM and it gets picked up*
 * Validate that the minkube VM resolves the addresses correctly
     * minikube ssh
     * ping regapp.mss.mghpcc.org
@@ -47,16 +47,41 @@
      * Download safe - https://github.com/starkandwayne/safe/tags
  * Start vault
    * vault server -dev -dev-listen-address=0.0.0.0:8200
+* Export production vault data
+  * Logon NERC VPN
+  * Login to [open shift console](https://console-openshift-console.apps.nerc-shift-1.rc.fas.harvard.edu/dashboards)
+  * get oc logon token and logon
+  * Retrieve vault root token (yuk...)
+    * oc get -n default secret vault-unseal-keys -o jsonpath='{.data.vault-root}' | base64 -d
+  * Validate token by visiting UI [production vault](https://vault-vault.apps.nerc-shift-1.rc.fas.harvard.edu)
+    * logon with token
+  * Export
+    * port forward to vault pod from local machine
+      * oc port-forward -n vault vault-0 8300:8200
+    * create safe target
+      * safe target https://127.0.0.1:8300 nerc-shift-1
+    * Authenticate
+      * safe auth token
+        * will be prompted for token - provide root token
+    * Test
+      * safe get -k secret/stf
+        * (or something similar...)
+    * Export
+      * safe export -k secret | gpg -e -r culbertj@mghpcc.org > 20220126_vault_export.gpg
+        * Note the "-k" option - cert is not trusted, uses same option as curl...
+        * "secret" is the name of the path that we are exporting
+
 * Import vault data
- * Configure safe program
-   * export VAULT_ADDR='http://localhost:8200'
-   * safe target http://localhost:8200 localvault
-   * safe auth token
-     * copy and paste the vault root token from vault startup when prompted
- * Load vault data
-   * Obtain gpg encrypted "safe export"
-   * Load encrypted data
-     * gpg -d *encrypted_file* | safe import -
+  * Switch vault target for safe
+    * create if it does not exist
+      * safe target localvault http://127.0.0.1:8200
+    * safe target localvault
+  * Authenticate safe to dev instance
+    * safe auth token
+      * Note that the root token is available in the printout in the terminal where you started vault
+  * decrypt export into vault
+     * gpg -d -u culbertj@mghpcc.org 20220126_vault_export.gpg | safe import -
+
 * Configure ExternalSecrets for local vault
   * Edit - nerc-k8s-operators/k8s/overlays/local/external-secrets/nerc-shift-secrets.yml
   * Use root token copied from vault startup
