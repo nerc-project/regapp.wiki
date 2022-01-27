@@ -30,7 +30,6 @@
     * Get your cluster IP - minikube ip
     * Edit your /etc/hosts file and add entries for keycloak and regapp pointing to the cluster IP
   * Linux - Run setip.sh command (requires sudo to bounce dnsmasq instances)
-    * *Note dnsmasq bounce does not seem to matter anymore - you can just set /etc/hosts in minikube VM and it gets picked up*
 * Validate that the minkube VM resolves the addresses correctly
     * minikube ssh
     * ping regapp.mss.mghpcc.org
