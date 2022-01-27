@@ -47,6 +47,7 @@
      * Download safe - https://github.com/starkandwayne/safe/tags
  * Start vault
    * vault server -dev -dev-listen-address=0.0.0.0:8200
+     * 0.0.0.0 is important so that vault binds to all local addresses
 * Export production vault data
   * Logon NERC VPN
   * Login to [open shift console](https://console-openshift-console.apps.nerc-shift-1.rc.fas.harvard.edu/dashboards)
