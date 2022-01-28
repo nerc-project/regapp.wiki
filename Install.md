@@ -100,7 +100,7 @@
 ---
 ### Install operators
 * Configure ExternalSecrets for local vault
-  * Edit - nerc-k8s-operators/k8s/overlays/local/external-secrets/nerc-shift-secrets.yml
+  * Edit - nerc-k8s-operators/k8s/overlays/local/external-secrets/nerc-shift-secrets.yaml
   * Use root token copied from vault startup
 * kc config use-context minikube
 * kc apply -k nerc-k8s-operators/k8s/overlays/local/
