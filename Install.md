@@ -67,9 +67,10 @@
       * safe get -k secret/stf
         * (or something similar...)
     * Export
-      * safe export -k secret | gpg -e -r culbertj@mghpcc.org > 20220126_vault_export.gpg
+      * safe export -k secret | openssl enc -e -aes256 -out 20220128_vault_export.enc
         * Note the "-k" option - cert is not trusted, uses same option as curl...
         * "secret" is the name of the path that we are exporting
+        * Use a "good" encryption password when prompted by openssl
 
 * Import vault data
   * Switch vault target for safe
@@ -80,7 +81,7 @@
     * safe auth token
       * Note that the root token is available in the printout in the terminal where you started vault
   * decrypt export into vault
-     * gpg -d -u culbertj@mghpcc.org 20220126_vault_export.gpg | safe import -
+     * openssl enc -d -aes256 -in 20220128_vault_export.enc | safe import -
 
 * Configure ExternalSecrets for local vault
   * Edit - nerc-k8s-operators/k8s/overlays/local/external-secrets/nerc-shift-secrets.yml
