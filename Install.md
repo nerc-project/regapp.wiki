@@ -102,6 +102,7 @@
 
 ---
 ### Install operators
+* kc config use-context minikube
 * kc apply -k nerc-k8s-operators/k8s/overlays/local/
   * Sometimes need to run twice as ClusterSecretStore creation fails because CRD is not ready
 * Wait for stabilization
