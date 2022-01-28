@@ -72,9 +72,9 @@
         * "secret" is the name of the path that we are exporting
         * Use a "good" encryption password when prompted by openssl
 ---
-* **DISCONNECT FROM NERC VPN**
-  * Switch kc/oc context to minikube
-  * verify you are off vpn and pointed at minikube 
+**DISCONNECT FROM NERC VPN**
+* Switch kc/oc context to minikube
+* verify you are off vpn and pointed at minikube 
 ---
 * Import vault data
   * Switch vault target for safe
@@ -96,8 +96,11 @@
 * Clone nerc-project/nerc-k8s-operators
 * Clone nerc-project/mss-kecloak
 * Clone nerc-project/regapp
----
 
+---
+**DID WE MENTION TO DISCONNECT FROM NERC VPN???**
+
+---
 ### Install operators
 * kc apply -k nerc-k8s-operators/k8s/overlays/local/
   * Sometimes need to run twice as ClusterSecretStore creation fails because CRD is not ready
