@@ -72,6 +72,10 @@
         * "secret" is the name of the path that we are exporting
         * Use a "good" encryption password when prompted by openssl
 
+* **DISCONNECT FROM NERC VPN**
+  * Switch kc/oc context to minikube
+  * verify you are off vpn and pointed at minikube 
+
 * Import vault data
   * Switch vault target for safe
     * create if it does not exist
