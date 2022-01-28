@@ -87,9 +87,6 @@
   * decrypt export into vault
      * openssl enc -d -aes256 -in 20220128_vault_export.enc | safe import -
 
-* Configure ExternalSecrets for local vault
-  * Edit - nerc-k8s-operators/k8s/overlays/local/external-secrets/nerc-shift-secrets.yml
-  * Use root token copied from vault startup
 ---
 
 ### Clone repos ###
@@ -102,6 +99,9 @@
 
 ---
 ### Install operators
+* Configure ExternalSecrets for local vault
+  * Edit - nerc-k8s-operators/k8s/overlays/local/external-secrets/nerc-shift-secrets.yml
+  * Use root token copied from vault startup
 * kc config use-context minikube
 * kc apply -k nerc-k8s-operators/k8s/overlays/local/
   * Sometimes need to run twice as ClusterSecretStore creation fails because CRD is not ready
