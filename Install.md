@@ -30,6 +30,8 @@
     * Get your cluster IP - minikube ip
     * Edit your /etc/hosts file and add entries for keycloak and regapp pointing to the cluster IP
   * Linux - Run setip.sh command (requires sudo to bounce dnsmasq instances)
+    * *Note:* there is a bug in the config for coredns which does not handle large dns responses so we have to pin down email-smtp.us-east-1.amazonaws.com in /etc/hosts - this is a hack and potentially confuses us later but only way to make email work locally in kube-dns...
+
 * Validate that the minkube VM resolves the addresses correctly
     * minikube ssh
     * ping regapp.mss.mghpcc.org
