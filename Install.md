@@ -160,4 +160,13 @@
 ## PRODUCTION
 
 Same steps as above but no minkube or localvault steps
+
+---
+## MAGIC
+* Crunchydata restart hung cluster
+  * Information on admin tasks for crunchydata
+    * https://access.crunchydata.com/documentation/postgres-operator/5.0.4/tutorial/administrative-tasks/
+  * Find cluster name from PostgresCluster custom resource objects in the namespace for the cluster
+  * Add magic restart annotation to crd object 
+    * kc patch postgrescluster/mss-keycloak-pgha  -n keycloak --type merge --patch '{"spec":{"metadata":{"annotations":{"restarted":"'"$(date)"'"}}}}'
    
