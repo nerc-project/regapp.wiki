@@ -128,7 +128,7 @@
 
 ### Install Regapp
 * Install regapp
-  * kc apply regapp/kubernetes/regapp/overlays/dev
+  * kc apply -k regapp/kubernetes/regapp/overlays/dev
 * Copy auto-generated client key to regapp namespace (from keycloak ns)
   * regapp/kubernetes/regapp/base/regapp/copysecrets.sh
 
