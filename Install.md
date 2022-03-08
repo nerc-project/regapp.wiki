@@ -88,6 +88,17 @@
       * Note that the root token is available in the printout in the terminal where you started vault
   * decrypt export into vault
      * openssl enc -d -aes256 -in 20220128_vault_export.enc | safe import -
+  * **MANUAL EDITS**
+    * coldfront/coldfront-plugin-nese
+      * NESE_ENDPOINT
+      * NESE_ENDPOINT_ACCESS_KEY
+      * NESE_ENDPOINT_SCHEME
+      * NESE_ENDPOINT_SECRET_KEY
+      * NESE_ENDPOINT_TYPE
+      * NESE_ENDPOINT_UID
+    * coldfront/django
+      * SECRET_KEY
+
 
 ---
 
