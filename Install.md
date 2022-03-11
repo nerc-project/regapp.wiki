@@ -88,6 +88,7 @@
       * Note that the root token is available in the printout in the terminal where you started vault
   * decrypt export into vault
      * openssl enc -d -aes256 -in 20220128_vault_export.enc | safe import -
+       * Note: had to specify -md sha256 on mac (older version of openssl on mac defaults md5)
   * **MANUAL EDITS**
     * coldfront/coldfront-plugin-nese
       * NESE_ENDPOINT
