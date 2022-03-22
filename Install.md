@@ -24,6 +24,7 @@
 * Restart minikube with olm, ingress and dashboard addons
   * Linux - minikube start --addons olm --addons dashboard --addons ingress --driver=kvm2 --memory=6G
     * minikube addons enable olm --images "UpstreamCommunityOperators=operator-framework/upstream-community-operators:latest"
+    * minikube addons enable ingress --images "IngressController=k8s.gcr.io/ingress-nginx/controller:v1.1.2,KubeWebhookCertgenCreate=k8s.gcr.io/ingress-nginx/kube-webhook-certgen:v1.1.2,KubeWebhookCertgenPatch=k8s.gcr.io/ingress-nginx/kube-webhook-certgen:v1.1.2"
   * osx - minikube start --addons olm --addons dashboard --addons ingress --driver=virtualbox
 * Configure devemopment machine hostname resolution
   * Your local host and your minikube cluster VM need to be able to resolve keycloak.mss.mghpcc.org and regapp.mss.mghcc.org.
