@@ -23,7 +23,7 @@
   * minikube delete
 * Restart minikube with olm, ingress and dashboard addons
   * Linux - minikube start --addons olm --addons dashboard --addons ingress --driver=kvm2 --memory=6G
-    * --images "UpstreamCommunityOperators=operator-framework/upstream-community-operators:latest
+    * minikube addons enable olm --images "UpstreamCommunityOperators=operator-framework/upstream-community-operators:latest"
   * osx - minikube start --addons olm --addons dashboard --addons ingress --driver=virtualbox
 * Configure devemopment machine hostname resolution
   * Your local host and your minikube cluster VM need to be able to resolve keycloak.mss.mghpcc.org and regapp.mss.mghcc.org.
