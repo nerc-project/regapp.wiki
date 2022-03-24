@@ -182,6 +182,7 @@ Same steps as above but no minkube or localvault steps
     * kc patch postgrescluster/mss-keycloak-pgha  -n keycloak --type merge --patch '{"spec":{"metadata":{"annotations":{"restarted":"'"$(date)"'"}}}}'
 
 * Remote minikube
+  * NB, after setting up, edits with new secrets and cluster ip info needs to be done every time you delete and then restart the cluster
   * Things you need
     * Secrets from remote minikube
     * New kubeconfig file
