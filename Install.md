@@ -180,4 +180,25 @@ Same steps as above but no minkube or localvault steps
   * Find cluster name from PostgresCluster custom resource objects in the namespace for the cluster
   * Add magic restart annotation to crd object 
     * kc patch postgrescluster/mss-keycloak-pgha  -n keycloak --type merge --patch '{"spec":{"metadata":{"annotations":{"restarted":"'"$(date)"'"}}}}'
+
+* Remote minikube
+  * Things you need
+    * Secrets from remote minikube
+    * New kubeconfig file
+    * Ssh port forward for API server port (8443)
+  * Secrets
+    * Need to copy the following from remote in $MINIKUBE_HOME (usually ~/.minikube) 
+      * ca.crt
+      * client.crt
+      * client.key
+    * Kubeconfig file
+      * Create new config file; use existing one (e.g. .kube/config) as guidance
+        * create cluster, context and user entries
+      * Add one additional field to new cluster entry (i.e. this entry is not in "normal" .kube/config)
+        * tls-server-name -> this needs to be the same as the node IP for certificate validation
+      * We're going to port forward so put local end as server address
+        * Note the remote end of the forward needs to be the cluster IP not remote's localhost
+      * Update local KUBECONFIG envar to make life happy (colon separated list of files to merge)
+        * E.g. KUBECONFIG=/home/jculbert/.kube/config:/home/jculbert/development/nerc/nerc-minikube/kube/config
+
    
